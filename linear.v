@@ -342,7 +342,7 @@ Lemma is_singleton_app :
     is_singleton (x + n) ty (empty n ++ G).
 Proof.
   intros n x ty G IS.
-  rewrite plus_comm.
+  rewrite Nat.add_comm.
   induction n; auto.
 Qed.
 

@@ -333,7 +333,7 @@ Proof.
        with (f := (fun ty0 => V ty0 ((d1 ++ [a]) ++ d2)))
             (g := (fun ty0 => V ty0 (d1 ++ a :: d2)))
          in IHd2
-         by (now intros; rewrite app_ass).
+         by (now intros; rewrite <- app_assoc).
     auto.
 Qed.
 

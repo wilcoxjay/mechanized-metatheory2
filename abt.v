@@ -822,7 +822,8 @@ Module abt (O_ : OPERATOR) : ABT with Module O := O_.
   Qed.
 
   Hint Rewrite app_length nth_error_map : list.
-  Hint Rewrite map_app app_ass : list.
+  Hint Rewrite map_app : list.
+  Hint Rewrite <- app_assoc : list.
 
   Lemma descend_app :
     forall s rho1 rho2,
@@ -890,7 +891,7 @@ Module abt (O_ : OPERATOR) : ABT with Module O := O_.
     - autorewrite with list in *.
       erewrite <- IHe.
       now f_equal; autorewrite with list.
-      now autorewrite with list; rewrite plus_assoc in *.
+      now autorewrite with list; rewrite Nat.add_assoc in *.
   Qed.
 
   Lemma subst_shift' :
@@ -1018,7 +1019,7 @@ Module abt (O_ : OPERATOR) : ABT with Module O := O_.
     - reflexivity.
     - rewrite SIS_unroll. f_equal.
       + rewrite nth_error_app2 by lia.
-        now rewrite minus_diag.
+        now rewrite Nat.sub_diag.
       + fold (SIS 1 n).
         rewrite SIS_merge_0.
         specialize (IHn (rho1 ++ [var (length rho1)]) rho2).
@@ -1290,14 +1291,14 @@ Module abt (O_ : OPERATOR) : ABT with Module O := O_.
   Proof.
     unfold descend.
     intros s n.
-    rewrite plus_comm.
+    rewrite Nat.add_comm.
     revert s.
     induction n; simpl; intros s.
     - now rewrite app_nil_r.
     - fold (SIS 1 n). rewrite SIS_merge_0.
       specialize (IHn (S s)). unfold SIS.
       rewrite identity_subst_unroll_r in *.
-      rewrite app_ass in IHn.
+      rewrite <- app_assoc in IHn.
       cbn [app] in IHn.
       cbn [plus].
       rewrite IHn.
@@ -1546,7 +1547,7 @@ Module abt (O_ : OPERATOR) : ABT with Module O := O_.
         lia.
     - rewrite IHe with (n := n).
       rewrite descend_app, descend_length, SIS_merge_0.
-      now rewrite plus_comm.
+      now rewrite Nat.add_comm.
   Qed.
 
   Lemma subst_shift_id :

@@ -4,7 +4,10 @@ Require Export Relations.Relations.
 Export ListNotations.
 Set Implicit Arguments.
 
-Global Hint Constructors Forall Forall2 : core.
+(* Project-specific hint database for new hints. Existing core hints are
+   kept for backward compatibility; new hints should prefer mm. *)
+Create HintDb mm discriminated.
+Global Hint Constructors Forall Forall2 : core mm.
 
 Ltac break_match :=
   match goal with
@@ -15,6 +18,7 @@ Ltac break_match :=
 Ltac invc H :=
   inversion H; subst; clear H.
 
+(* Thin wrapper: stdlib nth_error_map uses option_map; callers expect explicit match. *)
 Lemma nth_error_map :
   forall A B (f : A -> B) n l,
     nth_error (map f l) n =
@@ -23,18 +27,7 @@ Lemma nth_error_map :
     | Some x => Some (f x)
     end.
 Proof.
-  induction n; intros; destruct l; simpl in *; auto.
-Qed.
-
-Lemma Forall_map :
-  forall A B (f : A -> B) P l,
-    Forall P (map f l) <-> Forall (fun x => P (f x)) l.
-Proof.
-  intros A B f P l.
-  split.
-  - induction l; simpl; intuition.
-    invc H. constructor; auto.
-  - induction 1; simpl; constructor; auto.
+  intros. rewrite List.nth_error_map. now destruct (nth_error l n).
 Qed.
 
 Lemma Forall_map_bwd :
@@ -154,32 +147,6 @@ Proof.
       now apply HP with (x := (S x)).
 Qed.
 
-Lemma nth_error_app1 :
-  forall A (l1 l2 : list A) x,
-    x < List.length l1 ->
-    nth_error (l1 ++ l2) x = nth_error l1 x
-.
-Proof.
-  induction l1; intros l2 x H; simpl.
-  - invc H.
-  - destruct x.
-    + reflexivity.
-    + simpl in *.
-      apply IHl1.
-      lia.
-Qed.
-
-Lemma nth_error_app2 :
-  forall A (l1 l2 : list A) x,
-    List.length l1 <= x ->
-    nth_error (l1 ++ l2) x = nth_error l2 (x - List.length l1)
-.
-Proof.
-  induction l1; intros l2 x H; destruct x; simpl in *; auto.
-  - lia.
-  - now rewrite IHl1 by lia.
-Qed.
-
 Lemma Forall_nth_error :
   forall A (P : A -> Prop) l n x,
     Forall P l ->
@@ -189,14 +156,6 @@ Proof.
   intros A P l n x F NE.
   revert n x NE.
   induction F; simpl; intros n y NE; destruct n; invc NE; eauto.
-Qed.
-
-Lemma Forall2_length :
-  forall A B (P : A -> B -> Prop) l1 l2,
-    Forall2 P l1 l2 ->
-    length l1 = length l2.
-Proof.
-  induction 1; simpl; auto using f_equal.
 Qed.
 
 Section pair_eq_dec.
@@ -241,16 +200,6 @@ Proof.
   auto.
 Qed.
 
-Lemma Forall2_impl :
-  forall A B (P Q : A -> B -> Prop) l1 l2,
-    (forall a b, P a b -> Q a b) ->
-    Forall2 P l1 l2 ->
-    Forall2 Q l1 l2.
-Proof.
-  intros A B P Q l1 l2 H F.
-  induction F; constructor; auto.
-Qed.
-
 Lemma Forall_Forall2_and_r :
   forall A B (P : A -> B -> Prop) (Q : B -> Prop) l1 l2,
     Forall2 P l1 l2 ->
@@ -265,17 +214,7 @@ Lemma app_comm_cons' :
     xs ++ y :: zs = (xs ++ [y]) ++ zs.
 Proof.
   intros.
-  now rewrite app_ass.
-Qed.
-
-Lemma Forall_app :
-  forall A (P : A -> Prop) l1 l2,
-    Forall P (l1 ++ l2) <-> (Forall P l1 /\ Forall P l2).
-Proof.
-  induction l1; simpl; intros l2; intuition;
-    try match goal with
-    | [ H : Forall _ (_ :: _) |- _ ] => invc H
-    end; firstorder.
+  now rewrite <- app_assoc.
 Qed.
 
 Ltac do_ltb :=

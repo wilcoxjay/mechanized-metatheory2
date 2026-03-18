@@ -280,9 +280,9 @@ Module wc.
     revert C1 C3 EC.
     induction WC; intros C1 C3 EC C2; subst C; cbn [term.shift]; constructor; auto.
     - now rewrite nth_error_shift.
-    - now apply IHWC with (C2 := _ :: _).
-    - now apply IHWC2 with (C2 := _ :: _).
-    - now apply IHWC with (C2 := _ :: _).
+    - now apply (IHWC (cat.TYPE :: C1) C3 eq_refl).
+    - now apply (IHWC2 (cat.EXPR :: C1) C3 eq_refl).
+    - now apply (IHWC (cat.TYPE :: C1) C3 eq_refl).
   Qed.
 
   Lemma shift' :
@@ -590,7 +590,7 @@ Module tele.
   Proof.
     intros T n ty [expect' [NE ?]] WFT. subst.
     apply wc.t_skipn_shift.
-    - apply lt_le_S. apply nth_error_Some.
+    - apply nth_error_Some.
       rewrite nth_error_map, NE.
       discriminate.
     - auto using nth_error_wc.
