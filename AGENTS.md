@@ -70,7 +70,7 @@ Use `stlc_unary.v` (240 lines) as the simplest reference.
 
 ## Common Pitfalls
 
-- **Bogus default in `of_abt`**: The `| _ => var 0` catch-all handles non-well-scoped ABT terms. Do not remove it.
+- **Bogus default in `of_abt`**: The `| _ => var 0` catch-all handles non-well-sorted ABT terms. Do not remove it.
 - **De Bruijn shifting**: Under a binder of valence `v`, the cutoff must increase by `v`.
 - **`ws` vs `wf`**: `ws` checks structural arity matching; `wf` checks variable scoping. They are independent.
 - **`_CoqProject` order matters**: Files must appear after all their dependencies.
