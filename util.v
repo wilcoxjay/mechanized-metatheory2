@@ -30,10 +30,6 @@ Proof.
   intros. rewrite List.nth_error_map. now destruct (nth_error l n).
 Qed.
 
-(* Forall_map, Forall_app, Forall2_length, Forall2_impl,
-   nth_error_app1, nth_error_app2 are now provided by the stdlib (Coq 8.12+).
-   We no longer redefine them. *)
-
 Lemma Forall_map_bwd :
   forall A B (f : A -> B) P l,
     Forall (fun x => P (f x)) l ->

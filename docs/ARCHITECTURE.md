@@ -128,7 +128,7 @@ with binder :=
 
 #### Key Operations
 
-1. **Well-scopedness (`ws`)**: Checks that the number of binders and their valences match the operator's arity. This is a structural well-formedness check, not a scoping check.
+1. **Well-sortedness (`ws`)**: Checks that the number of binders and their valences match the operator's arity, i.e., that operators are applied with correct arity. This is a structural well-formedness check, not a scoping check.
 
 2. **Well-formedness (`wf n`)**: Checks that all variable indices are less than `n` (i.e., all variables are bound within scope `n`). Under a binder of valence `v`, the bound increases by `v`.
 
