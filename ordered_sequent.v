@@ -83,12 +83,12 @@ Module cf_sequent.
         exact H.
         simpl in *. lia.
       + simpl in *.
-        rewrite <- app_ass in H.
+        rewrite app_assoc in H.
         apply app_middle_inv in H.
         destruct H as [[? ? ?]|[W [? ?]]|[W [? ?]]]; subst.
         * invc SA.
           -- eexists. split.
-             rewrite app_ass.
+             rewrite <- app_assoc.
              simpl.
              apply under_L; eauto.
              simpl in *. lia.
@@ -100,37 +100,37 @@ Module cf_sequent.
              eapply IHn with (e2 := e3)(e1 := e') in H1; eauto.
              2: lia.
              destruct H1 as [e'' [He'' Size'']].
-             rewrite app_ass in *.
+             rewrite <- app_assoc in *.
              eexists. split. eauto.
              lia.
           -- simpl in *.
              eapply under_L with (A := A0) in H0; eauto.
-             rewrite <- app_ass in H0.
+             rewrite app_assoc in H0.
              eapply IHn with (A := prop.under B A0) in H0; eauto.
              2: simpl in *; lia.
              destruct H0 as [? [??]].
-             rewrite !app_ass in *.
-             rewrite <- app_ass in H0.
-             rewrite <- app_ass in H0.
+             rewrite <- !app_assoc in *.
+             rewrite app_assoc in H0.
+             rewrite app_assoc in H0.
              simpl in H0.
              eapply under_L with (B := B0) in H0; eauto.
-             rewrite !app_ass in *.
+             rewrite <- !app_assoc in *.
              eexists.
              split.
              eauto.
              simpl in *. lia.
           -- eapply under_L with (B := B)(A := A0) in H1; eauto.
-             rewrite <- app_ass in H1.
+             rewrite app_assoc in H1.
              eapply IHn in H1; [| |eassumption].
              2: simpl in*; lia.
              destruct H1 as [?[??]].
              eexists. split.
-             rewrite !app_ass.
-             rewrite <- app_ass.
-             rewrite <- app_ass.
+             rewrite <- !app_assoc.
+             rewrite app_assoc.
+             rewrite app_assoc.
              simpl.
              apply one_L.
-             rewrite !app_ass in *.
+             rewrite <- !app_assoc in *.
              eassumption.
              simpl in *. lia.
         * apply app_inv in H.
@@ -143,34 +143,34 @@ Module cf_sequent.
                 destruct H0 as [e' [S' Size']].
                 simpl in S'.
                 eapply under_L with (A := A0) (B := B) in H1; eauto.
-                rewrite !app_ass in *.
+                rewrite <- !app_assoc in *.
                 eexists.
                 split. eauto.
                 simpl in *; lia.
-             ++ rewrite !app_ass in *.
+             ++ rewrite <- !app_assoc in *.
                 simpl in *.
                 eapply IHn with (A := A) in H1; eauto.
                 2: lia.
                 destruct H1 as [e' [S' Size']].
-                rewrite <- app_ass in S'.
-                rewrite <- app_ass in S'.
+                rewrite app_assoc in S'.
+                rewrite app_assoc in S'.
                 eapply under_L with (B := B) in S'; eauto.
-                rewrite !app_ass in *.
+                rewrite <- !app_assoc in *.
                 eexists. split. eauto.
                 simpl in *. lia.
           -- eapply IHn with (A := A) in H0; eauto.
              2: lia.
              destruct H0 as [e' [S' Size']].
              eapply under_L with (B := B) in H1; eauto.
-             rewrite !app_ass in *.
+             rewrite <- !app_assoc in *.
              eexists. split. eauto.
              simpl in *. lia.
         * rewrite app_comm_cons' in H1.
-          rewrite <- app_ass in H1.
+          rewrite app_assoc in H1.
           eapply IHn with (A := A) in H1; eauto.
           2: lia.
           destruct H1 as [e' [S' Size']].
-          rewrite !app_ass in *.
+          rewrite <- !app_assoc in *.
           simpl in *.
           eapply under_L with (B := B) in S'; eauto.
           eexists. split. eauto.
@@ -186,17 +186,17 @@ Module cf_sequent.
              eapply IHn with (A := prop.one) in H0; [| |eassumption].
              2: simpl in *; lia.
              destruct H0 as [e' [S' Size']].
-             rewrite !app_ass in *.
+             rewrite <- !app_assoc in *.
              simpl in *.
-             rewrite <- app_ass in S'.
+             rewrite app_assoc in S'.
              eapply under_L with (B := B) in S'; eauto.
-             rewrite !app_ass in *.
+             rewrite <- !app_assoc in *.
              eexists. split. eauto.
              simpl in *. lia.
           -- eexists. split. eauto.
              simpl in *. lia.
-          -- rewrite app_ass. simpl.
-             rewrite <- app_ass.
+          -- rewrite <- app_assoc. simpl.
+             rewrite app_assoc.
 
              eapply IHn with (e1 := e0)(e2 := expr.lettt e) in H.
              3: apply one_L; eassumption.
@@ -205,27 +205,27 @@ Module cf_sequent.
              destruct H as [e' [He' Size']].
              eexists. split.
              apply one_L.
-             rewrite !app_ass in *.
+             rewrite <- !app_assoc in *.
              eauto.
              simpl in *. lia.
-        * rewrite app_ass in *.
+        * rewrite <- app_assoc in *.
           simpl in *.
           eapply IHn with (e2 := e) (e1 := e1) in H0; eauto.
           2: lia.
           destruct H0 as [? [? ?]].
           eexists. split.
-          rewrite <- app_ass.
-          rewrite <- app_ass.
+          rewrite app_assoc.
+          rewrite app_assoc.
           apply one_L.
-          rewrite !app_ass.
+          rewrite <- !app_assoc.
           eauto.
           simpl in *. lia.
-        * rewrite <- app_ass in H0.
+        * rewrite app_assoc in H0.
           eapply IHn with (e1 := e1) (e2 := e) in H0; eauto.
           2: simpl in *; lia.
           destruct H0 as [? [? ?]].
           eexists. split.
-          rewrite !app_ass in *.
+          rewrite <- !app_assoc in *.
           simpl.
           apply one_L.
           eauto.

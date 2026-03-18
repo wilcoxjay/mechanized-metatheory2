@@ -1,9 +1,22 @@
-*.aux
+# Coq build artifacts
 *.vo
+*.vos
+*.vok
 *.glob
 *.v.d
-*.vok
-*.vos
+*.aux
+.*.aux
+.coqdeps.d
+.lia.cache
+.Makefile.coq.d
 Makefile.coq
 Makefile.coq.conf
-.Makefile.coq.d
+
+# Editor files
+*~
+*.swp
+.#*
+\#*#
+
+# OS files
+.DS_Store
